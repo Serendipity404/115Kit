@@ -1,0 +1,21 @@
+Third-party notices for the 115Master userscript
+
+The userscript incorporates libmedia AVPlayer and jschardet. These libraries
+remain available under their own terms. Their licenses include rights to
+modify the libraries and to debug such modifications.
+
+- libmedia AVPlayer, Copyright (c) Gaoxing Zhao, LGPL-3.0-or-later.
+  Source: https://github.com/zhaohappy/libmedia
+  Package: https://www.npmjs.com/package/@libmedia/avplayer/v/1.2.2
+- jschardet, Copyright (c) António Afonso, LGPL-2.1-or-later.
+  Source: https://github.com/aadsm/jschardet
+  Package: https://www.npmjs.com/package/jschardet/v/3.1.4
+
+The matching 115Master source and pnpm lockfile are available from the same
+GitHub release as this script. Use the lockfile to find the dependency versions.
+To rebuild with a modified library, install dependencies with pnpm, apply the
+changes using pnpm patch and pnpm patch-commit, then run pnpm build. Import
+apps/monkey/dist/115master.user.js in your userscript manager.
+
+The files that follow reproduce the bundled libraries' notices and license
+texts, including LGPL-2.1, LGPL-3.0, and GPL-3.0.

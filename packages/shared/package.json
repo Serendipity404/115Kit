@@ -1,0 +1,33 @@
+{
+  "name": "@115master/shared",
+  "type": "module",
+  "version": "0.0.0",
+  "private": true,
+  "packageManager": "pnpm@9.15.9",
+  "description": "Shared utilities for 115Master",
+  "license": "MIT",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "default": "./dist/index.js"
+    }
+  },
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "engines": {
+    "node": ">=20.12"
+  },
+  "scripts": {
+    "build": "tsc",
+    "dev": "tsc --watch",
+    "type-check": "tsc --noEmit",
+    "lint": "eslint",
+    "lint:fix": "eslint --fix",
+    "clean": "rm -rf dist"
+  },
+  "devDependencies": {
+    "@115master/eslint-config": "workspace:*",
+    "@115master/tsconfig": "workspace:*",
+    "typescript": "^5.7.3"
+  }
+}

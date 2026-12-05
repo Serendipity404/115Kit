@@ -1,0 +1,61 @@
+# Logs
+logs
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+lerna-debug.log*
+
+node_modules
+dist
+dist-ssr
+*.local
+
+# Editor directories and files
+.idea
+.DS_Store
+*.suo
+*.ntvs*
+*.njsproj
+*.sln
+*.sw?
+
+# cache
+.rollup.cache
+
+# yalc
+.yalc/
+yalc.lock
+
+# vitest
+coverage
+
+# git worktrees
+.worktrees/
+
+# Turborepo
+.turbo
+
+.changeset/
+scripts
+
+# 本地工具目录（无全局 pnpm 环境时的本地安装）
+.pnpm-local/
+.npm-cache/
+.pnpm-store/
+
+# 本地配置、调试脚本与计划
+.mcp.json
+*:Zone.Identifier
+.env
+.env.*
+!.env.example
+/PLAN.md
+/plans/
+/backup/
+/scripts/cdp-*.mjs
+
+# AI
+.zed/
+.claude/
