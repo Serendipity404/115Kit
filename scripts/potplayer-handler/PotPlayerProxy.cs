@@ -1000,6 +1000,13 @@ namespace Master115PotPlayer
         {
             try
             {
+                // The listener, clients, proxy and fake upstream block on each other.
+                // Let both Range requests run without waiting for thread pool growth.
+                int workers, completionPorts;
+                ThreadPool.GetMinThreads(out workers, out completionPorts);
+                if (!ThreadPool.SetMinThreads(Math.Max(workers, 8), completionPorts))
+                    throw new InvalidOperationException("Could not reserve self-test worker threads.");
+
                 TestSecurityValidation();
                 TestProtocolCompatibility();
                 TestProxyFramingAndRanges();
