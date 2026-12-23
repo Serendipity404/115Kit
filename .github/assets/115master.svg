@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 96 96" width="96" height="96">
+  <title>115Master</title>
+  <defs>
+    <linearGradient id="folder" x1="9" y1="11" x2="82" y2="70" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#44d5e9"/>
+      <stop offset="1" stop-color="#0789e3"/>
+    </linearGradient>
+    <linearGradient id="cover" x1="35" y1="30" x2="55" y2="88" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#268bff"/>
+      <stop offset="1" stop-color="#304cde"/>
+    </linearGradient>
+  </defs>
+  <path fill="url(#folder)" d="M5 25a12 12 0 0 1 12-12h16c5 0 7 1 10 5l4 5h32a12 12 0 0 1 12 12v34a13 13 0 0 1-13 13H18A13 13 0 0 1 5 69Z"/>
+  <rect fill="#d7f4ff" x="14" y="29" width="68" height="25" rx="6"/>
+  <rect fill="url(#cover)" x="3" y="35" width="90" height="49" rx="13"/>
+  <path fill="#fff" d="M39 48a3 3 0 0 1 4.5-2.6L64 57a3 3 0 0 1 0 5L43.5 73.6A3 3 0 0 1 39 71Z"/>
+</svg>

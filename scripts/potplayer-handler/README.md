@@ -15,7 +15,7 @@
 
 > 更新 115Master 用户脚本后必须重新运行最新版 handler 的 `Install.cmd`。旧版 handler 会忽略新增的 User-Agent 元数据，仍可能只能打开 PotPlayer 而无法播放。
 
-1. 从 115Master Release 下载并解压 `115master-potplayer-handler.zip`。
+1. 从 [最新发布页](https://github.com/Serendipity404/115Master/releases/latest) 下载并解压 `115master-potplayer-handler.zip`。如果发布页没有此附件（如 v1.13.0），请下载并解压 [master 分支源码](https://github.com/Serendipity404/115Master/archive/refs/heads/master.zip)。
 2. 双击 `scripts\potplayer-handler\Install.cmd`。
 3. 安装器会依次尝试：
    - Windows `App Paths` 注册信息；
@@ -50,7 +50,7 @@ Install.cmd -Choose
 ## 使用
 
 1. 安装或更新 115Master 用户脚本。
-2. 安装或重新安装同一 Release 中的最新版 PotPlayer handler。
+2. 按上方步骤安装或更新 PotPlayer handler。
 3. 打开 115 新版或旧版文件列表。
 4. 将鼠标悬浮在视频文件上，点击 **PotPlayer**。
 5. 若浏览器没有自动调起外部协议，在页面提示中再次点击 **打开 PotPlayer**。

@@ -1,86 +1,88 @@
+<div align="center">
+
+<img src=".github/assets/115master.svg" width="88" height="88" alt="">
+
 # 115Master
 
-适用于 115 网盘的用户脚本，增强文件管理、离线任务和视频播放体验。
+**115 网盘网页版增强脚本**
 
-## 功能
+在文件列表里批量改名、清理目录，用磁力链接或 BT 种子创建云下载任务，播放原画视频时自动匹配字幕。
 
-**播放器:**
+[**下载用户脚本**](https://github.com/Serendipity404/115Master/releases/latest/download/115master.user.js) · [安装指南](#快速安装) · [版本发布](https://github.com/Serendipity404/115Master/releases) · [问题反馈](https://github.com/Serendipity404/115Master/issues)
 
-- Ultra 画质
-- 视频缩略图
-- 在线字幕
-- [IINA](https://iina.io/) 播放
-- 画中画
-- 播放列表
-- 自定义快捷键
-- 视频色彩调整
+本版由 [@Serendipity404](https://github.com/Serendipity404) 维护，基于 [@cbingb666 的 115Master](https://github.com/cbingb666/115master) 开发。
 
-**文件列表:**
+</div>
 
-- 视频封面
-- 标题显示路径
-- 返回目录按钮
-- 记忆滚动位置
-- 离线任务免刷新重定向
-- 文件下载（仅支持单文件）
-- 文件夹鼠标中键新标签页打开
-- 视频悬浮操作栏使用 PotPlayer 播放原始文件（Windows）
-- 默认播放器可选 PotPlayer、115 原生或 115Master
+## 快速安装
 
-**Magnet:**
+1. 使用 **Chrome 130+** 或 **115 浏览器 35+**，安装 [Tampermonkey 5.3.3+](https://www.tampermonkey.net/)、[Violentmonkey](https://violentmonkey.github.io/) 或 [ScriptCat](https://scriptcat.org/)，任选其一。
+2. 在浏览器的扩展程序详情中开启「允许用户脚本」。如果没有这个选项，按[脚本管理器的说明](https://www.tampermonkey.net/faq.php#Q209)开启开发者模式。
+3. 点击[下载 115master.user.js](https://github.com/Serendipity404/115Master/releases/latest/download/115master.user.js)，在脚本管理器中确认安装。如果浏览器只下载了文件，请在脚本管理器中导入该文件。
+4. 登录 [115 网盘](https://115.com/)，刷新文件列表。看到 **云下载** 和 **默认：115Master** 后，就可以开始使用了。
 
-支持从网页上的 Magnet 链接唤起离线任务。
+## 文件整理
 
-## 安装
+在新版文件列表中，可以直接使用顶部工具栏。只想处理部分文件时，先勾选目标，再展开 **工具** 菜单。
 
-1. 使用 `Chrome 130+` 或 `115Browser 35+` 浏览器。
+| 功能           | 用法                                                                                                       |
+| -------------- | ---------------------------------------------------------------------------------------------------------- |
+| **批量重命名** | 用文字或正则表达式替换文件名，添加前后缀或连续编号。预览新旧名称，检查重名冲突后再执行。                   |
+| **清理文件**   | 按扩展名、关键词和大小上限筛选文件，也可以按关键词匹配文件夹。点击 **查询匹配** 查看清单，再决定是否删除。 |
+| **解散子目录** | 将深层文件汇总到各个选中的文件夹，或全部移到当前目录。执行前可核对哪些文件会移动、哪些目录会在清空后删除。 |
+| **目录导航**   | 在标签页标题查看当前路径，用鼠标中键在新标签页打开文件夹。点击 **返回目录** 回到上一级并恢复滚动位置。     |
+| **预览与下载** | 开启 **缩略图** 查看视频封面。将鼠标移到文件上，点击 **下载** 即可下载单个文件。                           |
 
-2. 安装 [Tampermonkey v5.3.3+](https://www.tampermonkey.net/)、[Violentmonkey](https://violentmonkey.github.io/) 或 [ScriptCat](https://github.com/scriptscat/scriptcat/blob/main/README_zh-CN.md#-%E5%AE%89%E8%A3%85%E6%89%A9%E5%B1%95)。
+> [!TIP]
+> 想给一季视频统一编号？先勾选视频，再点 **工具 → 批量重命名**。未勾选时，重命名范围包括当前目录下的全部文件和文件夹。
 
-3. 开启 [浏览器扩展开发者模式](https://www.tampermonkey.net/faq.php#Q209)。
+## 云下载
 
-4. 从本仓库的 [Releases](../../releases) 下载 `115master.user.js`，在脚本管理器中导入。也可以按 [贡献指南](CONTRIBUTING.md) 本地构建后导入 `apps/monkey/dist/115master.user.js`。
+在新版或旧版文件列表点击 **云下载**，可以选择当前目录、最近使用的目录，或另选保存位置。
 
-### PotPlayer 播放（可选）
+- **批量添加链接** 支持 HTTP、HTTPS、FTP、Magnet 和 ed2k。每行一条，单次最多 100 条。提交前可检查无效链接，提交后可单独重试失败项。
+- 创建 **BT 任务** 时，选择 `.torrent` 文件，勾选要下载的内容，设置保存目录和子目录名称。
+- 允许浏览器使用 115 处理 `magnet:` 链接后，点击网页上的 **磁力链接** 即可打开云下载窗口。
 
-Windows 用户如需从文件列表调起 PotPlayer：
+## 视频播放
 
-1. 从同一 [Release](../../releases) 下载并解压 `115master-potplayer-handler.zip`。
-2. 运行其中的 `Install.cmd`；安装器支持自动探测和自定义 PotPlayer 安装路径，无需管理员权限。每次更新用户脚本后也请重新运行同一 Release 中的安装器，以同步 Windows helper。
-3. 在 115 文件列表悬浮视频并点击 **PotPlayer**，或在顶部菜单将其设为默认播放器；若浏览器未自动调起协议，请在页面提示中再次点击 **打开 PotPlayer**。
+点击文件列表顶部的 **默认：115Master**，可在 **115Master** 和 **115 原生** 之间切换。Windows 用户还可以将 **PotPlayer** 设为默认播放器。
 
-handler 会启动一个仅监听 `127.0.0.1` 的临时 Range 代理，将浏览器 User-Agent 和 115 API 返回的可选 Cookie 安全地附加到 CDN 请求；代理空闲后自动退出。详细的安装、升级、网络边界、卸载和故障排查说明见 [`scripts/potplayer-handler/README.md`](scripts/potplayer-handler/README.md)。
+- 选择 **Ultra** 播放原始文件，或切换到 115 提供的转码清晰度。可通过进度条缩略图定位画面，也可从上次的进度继续播放。
+- **字幕** 列表优先显示 115 内置字幕，也提供已上传的字幕和在线匹配结果。播放器会记住每个视频的字幕选择。
+- **播放控制** 支持播放列表、长按倍速、画中画、自定义快捷键、色彩调整和画面旋转。
+- **macOS** 用户安装 [IINA](https://iina.io/) 后，可点击 115Master 播放页右上角的 **IINA 播放** 按钮。
 
-## 开放功能
+### 在 Windows 上使用 PotPlayer
 
-支持其他插件或应用通过 URL 唤起 115Master 的播放器
+1. 安装 PotPlayer，再下载并解压 [master 分支源码](https://github.com/Serendipity404/115Master/archive/refs/heads/master.zip)。如果[发布页](https://github.com/Serendipity404/115Master/releases/latest)提供了 `115master-potplayer-handler.zip`，也可以只下载并解压该附件。
+2. 打开 `scripts/potplayer-handler`，双击 `Install.cmd`，按提示确认 PotPlayer 路径。安装只对当前用户生效，无需管理员权限。
+3. 将鼠标移到视频文件上，点击 **PotPlayer**，首次使用时允许浏览器打开外部应用。更新脚本后，请重新运行新版 `Install.cmd`。
 
-**示例:**
+播放时，辅助程序会启动仅监听 `127.0.0.1` 的临时代理，空闲后自动退出。详见 [PotPlayer 安装、卸载与故障排查](scripts/potplayer-handler/README.md)。
 
-`https://115.com/web/lixian/master/video/?pick_code=${pick_code}`
+## 开发与反馈
 
-**参数:**
+其他应用可以用下方地址打开 115Master 播放器。将 `PICK_CODE` 替换为当前登录账号有权访问的视频文件提取码。
 
-| Query     | Required | Description |
-| --------- | -------- | ----------- |
-| pick_code | 是       | 文件提取码  |
+```text
+https://115.com/web/lixian/master/video/?pick_code=PICK_CODE
+```
 
-## 问题反馈
+- [本地构建与贡献指南](CONTRIBUTING.md) · 构建产物为 `apps/monkey/dist/115master.user.js`。
+- [提交问题或功能建议](https://github.com/Serendipity404/115Master/issues/new/choose) · 报告故障时请附上浏览器、脚本管理器和脚本版本，以及复现步骤。请隐去 Cookie、文件直链和个人信息。
 
-请在本仓库的 [Issues](../../issues) 提交问题，并附上浏览器、脚本管理器、脚本版本和复现步骤。
+## 作者与致谢
 
-## 贡献
+| 角色             | 作者与贡献                                                                                                                            |
+| ---------------- | ------------------------------------------------------------------------------------------------------------------------------------- |
+| 本版作者与维护者 | [@Serendipity404](https://github.com/Serendipity404) · 本仓库的开发、维护与版本发布                                                   |
+| 上游原作者       | [@cbingb666](https://github.com/cbingb666) · [115Master 原项目](https://github.com/cbingb666/115master)                               |
+| 功能贡献         | [@WzLYVg387U](https://github.com/WzLYVg387U) · 字幕编码转换、内置字幕排序和播放列表中键操作，详见[更新记录](apps/monkey/CHANGELOG.md) |
+| 播放器组件       | [@zhaohappy](https://github.com/zhaohappy) · [libmedia AVPlayer](https://github.com/zhaohappy/libmedia)                               |
 
-欢迎贡献代码！请查阅 [CONTRIBUTING.md](CONTRIBUTING.md) 了解开发环境搭建和工作流程。
+## 许可与使用说明
 
-## 鸣谢
+本版新增代码采用 [ISC 许可证](LICENSE)。沿用的上游代码保留 [MIT 许可证及原版权声明](LICENSES/MIT.txt)。随脚本分发的组件遵循各自的许可证，详见[第三方声明](LICENSES/third-party/NOTICE.txt)。
 
-[@zhaohappy](https://github.com/zhaohappy) 提供了 [AvPlayer](https://zhaohappy.github.io/libmedia/docs/guide/player)
-
-## 许可证
-
-新增内容以 [ISC](LICENSE) 授权。沿用的上游代码继续适用 [MIT 许可证及原版权声明](LICENSES/MIT.txt)。随脚本打包的第三方组件适用各自的许可，源码来源和替换构建方法见 [第三方声明](LICENSES/third-party/NOTICE.txt)。
-
-## 免责声明
-
-使用者应遵守适用法律及所用服务的条款，并对自己的使用行为负责。许可范围和担保条款见上方许可证。
+115Master 是第三方用户脚本。在线字幕匹配可能向字幕服务发送文件名或搜索关键词。请遵守适用法律和相关服务条款，仅处理有权访问的内容。
