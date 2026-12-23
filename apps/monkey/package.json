@@ -1,7 +1,7 @@
 {
   "name": "@115kit/monkey",
   "type": "module",
-  "version": "1.14.0",
+  "version": "1.14.1",
   "private": true,
   "packageManager": "pnpm@9.15.9",
   "description": "增强 115 网盘网页版，支持批量重命名、整理文件夹、磁力与 BT 云下载、原画播放、在线字幕和外部播放器。",
