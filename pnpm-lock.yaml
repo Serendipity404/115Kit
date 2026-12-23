@@ -105,13 +105,13 @@ importers:
         specifier: ^3.5.13
         version: 3.5.27(typescript@5.9.3)
     devDependencies:
-      '@115master/eslint-config':
+      '@115kit/eslint-config':
         specifier: workspace:*
         version: link:../../packages/eslint-config
-      '@115master/shared':
+      '@115kit/shared':
         specifier: workspace:*
         version: link:../../packages/shared
-      '@115master/tsconfig':
+      '@115kit/tsconfig':
         specifier: workspace:*
         version: link:../../packages/tsconfig
       '@libmedia/avpipeline':
@@ -204,10 +204,10 @@ importers:
 
   packages/shared:
     devDependencies:
-      '@115master/eslint-config':
+      '@115kit/eslint-config':
         specifier: workspace:*
         version: link:../eslint-config
-      '@115master/tsconfig':
+      '@115kit/tsconfig':
         specifier: workspace:*
         version: link:../tsconfig
       typescript:
@@ -216,7 +216,7 @@ importers:
 
   packages/tsconfig:
     devDependencies:
-      '@115master/eslint-config':
+      '@115kit/eslint-config':
         specifier: workspace:*
         version: link:../eslint-config
 

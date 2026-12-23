@@ -55,7 +55,7 @@ const BUTTON_STYLE = `
 /**
  * 新版原生播放页
  * @description 在 115 原生播放页（/players/video/<pick_code>）添加
- * 悬浮「用115Master播放」按钮，点击进入 115Master 播放器
+ * 悬浮「用 115Kit 播放」按钮，点击进入 115Kit 播放器
  */
 export function playersVideoPage() {
   const pickCode = getPlayersVideoPickCode()
@@ -69,14 +69,19 @@ export function playersVideoPage() {
   const button = document.createElement('button')
   button.type = 'button'
   button.className = 'master-native-player-btn'
-  button.title = '使用 115Master 播放器播放'
+  button.title = '使用 115Kit 播放器播放'
   button.innerHTML = `
     <span class="master-native-player-btn__icon">▶</span>
-    <span>用115Master播放</span>
-    ${name ? `<span class="master-native-player-btn__name">${name}</span>` : ''}
+    <span>用 115Kit 播放</span>
   `
+  if (name) {
+    const filename = document.createElement('span')
+    filename.className = 'master-native-player-btn__name'
+    filename.textContent = name
+    button.append(filename)
+  }
   button.addEventListener('click', () => {
-    logger.info('跳转 115Master 播放器:', pickCode)
+    logger.info('跳转 115Kit 播放器:', pickCode)
     goToPlayer({ pickCode }, true)
   })
 

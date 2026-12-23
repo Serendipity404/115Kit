@@ -1,8 +1,8 @@
 {
-  "name": "115master-monorepo",
+  "name": "115kit-monorepo",
   "private": true,
   "packageManager": "pnpm@9.15.9",
-  "description": "115master monorepo",
+  "description": "115Kit · 115 网盘网页版增强脚本",
   "license": "ISC AND MIT",
   "engines": {
     "node": ">=20.12"

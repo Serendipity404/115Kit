@@ -1,10 +1,10 @@
 {
-  "name": "@115master/monkey",
+  "name": "@115kit/monkey",
   "type": "module",
-  "version": "1.13.0",
+  "version": "1.14.0",
   "private": true,
   "packageManager": "pnpm@9.15.9",
-  "description": "115网盘脚本 | 超越所见",
+  "description": "增强 115 网盘网页版，支持批量重命名、整理文件夹、磁力与 BT 云下载、原画播放、在线字幕和外部播放器。",
   "license": "ISC AND MIT",
   "engines": {
     "node": ">=20.12"
@@ -49,9 +49,9 @@
     "vue": "^3.5.13"
   },
   "devDependencies": {
-    "@115master/eslint-config": "workspace:*",
-    "@115master/shared": "workspace:*",
-    "@115master/tsconfig": "workspace:*",
+    "@115kit/eslint-config": "workspace:*",
+    "@115kit/shared": "workspace:*",
+    "@115kit/tsconfig": "workspace:*",
     "@libmedia/avpipeline": "^1.2.0",
     "@libmedia/cheap": "^1.2.0",
     "@rollup/plugin-typescript": "^12.1.2",

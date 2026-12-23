@@ -1,6 +1,6 @@
-Third-party notices for the 115Master userscript
+Third-party notices for the 115Kit userscript
 
-The userscript incorporates libmedia AVPlayer and jschardet. These libraries
+The script loads libmedia AVPlayer and jschardet from jsDelivr. These libraries
 remain available under their own terms. Their licenses include rights to
 modify the libraries and to debug such modifications.
 
@@ -11,11 +11,23 @@ modify the libraries and to debug such modifications.
   Source: https://github.com/aadsm/jschardet
   Package: https://www.npmjs.com/package/jschardet/v/3.1.4
 
-The matching 115Master source and pnpm lockfile are available from the same
-GitHub release as this script. Use the lockfile to find the dependency versions.
-To rebuild with a modified library, install dependencies with pnpm, apply the
-changes using pnpm patch and pnpm patch-commit, then run pnpm build. Import
-apps/monkey/dist/115master.user.js in your userscript manager.
+The build also bundles code from these npm packages.
+
+- https://www.npmjs.com/package/@iconify/vue/v/5.0.0
+- https://www.npmjs.com/package/iconify-icon/v/3.0.2
+- https://www.npmjs.com/package/@vueuse/core/v/14.1.0
+- https://www.npmjs.com/package/@vueuse/math/v/14.1.0
+- https://www.npmjs.com/package/@vueuse/shared/v/14.1.0
+- https://www.npmjs.com/package/dayjs/v/1.11.19 (plugins)
+- https://www.npmjs.com/package/glob-to-regexp/v/0.4.1
+- https://www.npmjs.com/package/mitt/v/3.0.1
+
+The matching 115Kit source and pnpm lockfile are available from the same
+GitHub release as this script. To rebuild after modifying bundled libraries,
+install dependencies with pnpm, apply changes with pnpm patch and pnpm
+patch-commit, then run pnpm build. For external libraries, change the
+corresponding @require or player module URL in a local copy of
+apps/monkey/dist/115kit.user.js. Import the result in your userscript manager.
 
 The files that follow reproduce the bundled libraries' notices and license
 texts, including LGPL-2.1, LGPL-3.0, and GPL-3.0.

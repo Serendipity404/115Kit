@@ -218,7 +218,7 @@ export class FileListAdapter {
       .forEach(item => this.applyItem(item))
   }
 
-  /** 判断 Mutation 是否仅由 115Master 自己的增强节点产生 */
+  /** 判断 Mutation 是否仅由 115Kit 自己的增强节点产生 */
   private isEnhancementMutation(mutation: MutationRecord): boolean {
     const target = mutation.target instanceof Element ? mutation.target : null
     if (target?.closest('.storage-video-cover-inline')) {

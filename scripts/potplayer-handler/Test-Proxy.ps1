@@ -2,7 +2,7 @@ Set-StrictMode -Version Latest
 $ErrorActionPreference = 'Stop'
 
 $sourceProxy = Join-Path $PSScriptRoot 'PotPlayerProxy.cs'
-$temporaryProxy = Join-Path $env:TEMP "115Master-PotPlayerProxy-Test-$([Guid]::NewGuid().ToString('N')).exe"
+$temporaryProxy = Join-Path $env:TEMP "115Kit-PotPlayerProxy-Test-$([Guid]::NewGuid().ToString('N')).exe"
 
 try {
   if ($PSVersionTable.PSEdition -ne 'Desktop' -or $PSVersionTable.PSVersion.Major -ne 5) {

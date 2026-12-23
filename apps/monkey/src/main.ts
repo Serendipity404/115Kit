@@ -1,6 +1,6 @@
 // 测试 monorepo 共享包引用
 import { GM_addStyle } from '$'
-import { TEST_VALUE } from '@115master/shared'
+import { TEST_VALUE } from '@115kit/shared'
 import globToRegex from 'glob-to-regexp'
 import ROUTE_MATCH from './constants/route.match'
 import HomePage from './pages/home/index'
@@ -11,7 +11,7 @@ import { videoPage, videoTokenPage } from './pages/video'
 import { checkUserAgent } from './utils/checkUserAgent'
 import { debugInfo } from './utils/debugInfo'
 
-console.log('[115Master] Shared package:', TEST_VALUE)
+console.log('[115Kit] Shared package:', TEST_VALUE)
 
 /** 设置 document.domain 以支持 115 Bridge 跨域通信 */
 /** 必须在任何代码执行之前设置 */
@@ -22,7 +22,7 @@ try {
 }
 catch (error) {
   // 某些浏览器可能不允许设置 domain
-  console.warn('[115Master] Failed to set document.domain:', error)
+  console.warn('[115Kit] Failed to set document.domain:', error)
 }
 
 /** 调试信息 */

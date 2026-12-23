@@ -7,7 +7,7 @@ export type VideoPlayer = 'potplayer' | 'official' | 'master'
 export const VIDEO_PLAYER_OPTIONS = [
   { value: 'potplayer', label: 'PotPlayer' },
   { value: 'official', label: '115 原生' },
-  { value: 'master', label: '115Master' },
+  { value: 'master', label: '115Kit' },
 ] as const satisfies ReadonlyArray<Readonly<{
   value: VideoPlayer
   label: string
@@ -16,7 +16,7 @@ export const VIDEO_PLAYER_OPTIONS = [
 /** 默认视频播放器 */
 export const DEFAULT_VIDEO_PLAYER: VideoPlayer = 'master'
 
-/** 115Master 的 PotPlayer 自定义协议 */
+/** 115Kit 的 PotPlayer 自定义协议 */
 export const POTPLAYER_PROTOCOL = 'master115-potplayer:'
 
 /** PotPlayer 协议 payload 版本 */
@@ -66,7 +66,7 @@ export function isVideoPlayer(value: string | undefined): value is VideoPlayer {
   return VIDEO_PLAYER_OPTIONS.some(option => option.value === value)
 }
 
-/** 规范化播放器设置，旧设置或异常值回退到 115Master */
+/** 规范化播放器设置，旧设置或异常值回退到 115Kit */
 export function normalizeVideoPlayer(value: string | undefined): VideoPlayer {
   return isVideoPlayer(value) ? value : DEFAULT_VIDEO_PLAYER
 }

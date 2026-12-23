@@ -10,7 +10,7 @@ try {
     Remove-Item -LiteralPath $installDirectory -Recurse -Force -ErrorAction SilentlyContinue
   }
 
-  Write-Host '115Master PotPlayer handler uninstalled.' -ForegroundColor Green
+  Write-Host '115Kit PotPlayer handler uninstalled.' -ForegroundColor Green
   if (Test-Path -LiteralPath $installDirectory) {
     Write-Warning 'A proxy helper is still in use. Close PotPlayer, then delete the following directory:'
     Write-Warning $installDirectory

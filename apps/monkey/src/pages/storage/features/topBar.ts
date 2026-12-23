@@ -377,7 +377,7 @@ export class TopBarMod {
 
     const trigger = this.createToolbarButton(
       '<span class="master-toolbar-btn__icon">✨</span><span>工具</span><span class="master-selection-menu__chevron">▾</span>',
-      '115Master 工具',
+      '115Kit 工具',
       false,
     )
     trigger.classList.add('master-selection-menu__trigger')

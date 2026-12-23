@@ -61,7 +61,7 @@ export class ClickPlayFeature implements StorageItemFeature {
       })
     }
 
-    /** 双击：阻止原生双击打开（首次 click 已触发 Master 播放） */
+    /** 双击：阻止原生双击打开（首次 click 已触发 115Kit 播放） */
     const handleDblClick = (event: Event) => {
       event.preventDefault()
       event.stopPropagation()

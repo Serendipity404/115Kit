@@ -1,5 +1,5 @@
 /**
- * 115Master Shared Package
+ * 115Kit Shared Package
  *
  * 这个包包含跨应用共享的工具函数、类型定义和常量
  */

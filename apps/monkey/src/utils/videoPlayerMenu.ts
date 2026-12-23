@@ -54,7 +54,7 @@ export function createVideoPlayerMenu(): VideoPlayerMenuController {
   }
   const sync = (player = getDefaultVideoPlayer()) => {
     const current = VIDEO_PLAYER_OPTIONS.find(option => option.value === player)
-    triggerLabel.textContent = `默认：${current?.label ?? '115Master'}`
+    triggerLabel.textContent = `默认：${current?.label ?? '115Kit'}`
     for (const [value, button] of buttons) {
       const selected = value === player
       button.classList.toggle('active', selected)

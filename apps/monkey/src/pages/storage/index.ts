@@ -14,7 +14,7 @@ const logger = appLogger.sub('StoragePage')
 /**
  * 新版 115 网盘页
  * @description 适配 /storage/allfiles 文件列表页：
- * 文件列表增强（封面、Master播放、下载、文件夹中键、滚动记忆）、
+ * 文件列表增强（封面、115Kit 播放、下载、文件夹中键、滚动记忆）、
  * 路径标题、返回目录按钮、预览开关
  */
 class StoragePage {

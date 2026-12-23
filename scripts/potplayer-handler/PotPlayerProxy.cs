@@ -1258,7 +1258,7 @@ namespace Master115PotPlayer
             {
                 MessageBox.Show(
                     "Unable to open PotPlayer. " + GetSafeErrorMessage(exception),
-                    "115Master PotPlayer Handler",
+                    "115Kit PotPlayer Handler",
                     MessageBoxButtons.OK,
                     MessageBoxIcon.Error);
                 return 1;

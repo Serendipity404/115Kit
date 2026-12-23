@@ -1,6 +1,6 @@
-# 115Master PotPlayer Handler
+# 115Kit PotPlayer Handler
 
-用于在 Windows 浏览器中处理 `master115-potplayer://` 链接，并将 115Master 获取到的原始视频交给 PotPlayer。
+用于在 Windows 浏览器中处理 `master115-potplayer://` 链接，并将 115Kit 获取到的原始视频交给 PotPlayer。
 
 115 CDN 会校验下载链接请求使用的浏览器 User-Agent；直接把签名 URL 交给 PotPlayer 可能返回 HTTP 403，并显示“服务器已关闭或者地址错误”。新版 handler 会临时启动仅监听 `127.0.0.1` 的 HTTP Range 代理，由代理附加 115 API 返回的鉴权信息，再把本地地址交给 PotPlayer。
 
@@ -13,9 +13,9 @@
 
 ## 安装或升级
 
-> 更新 115Master 用户脚本后必须重新运行最新版 handler 的 `Install.cmd`。旧版 handler 会忽略新增的 User-Agent 元数据，仍可能只能打开 PotPlayer 而无法播放。
+> 更新 115Kit 用户脚本后必须重新运行最新版 handler 的 `Install.cmd`。旧版 handler 会忽略新增的 User-Agent 元数据，仍可能只能打开 PotPlayer 而无法播放。
 
-1. 从 [最新发布页](https://github.com/Serendipity404/115Master/releases/latest) 下载并解压 `115master-potplayer-handler.zip`。如果发布页没有此附件（如 v1.13.0），请下载并解压 [master 分支源码](https://github.com/Serendipity404/115Master/archive/refs/heads/master.zip)。
+1. 下载并解压 [115kit-potplayer-handler.zip](https://github.com/Serendipity404/115Kit/releases/latest/download/115kit-potplayer-handler.zip)，或下载 [master 分支源码](https://github.com/Serendipity404/115Kit/archive/refs/heads/master.zip)。
 2. 双击 `scripts\potplayer-handler\Install.cmd`。
 3. 安装器会依次尝试：
    - Windows `App Paths` 注册信息；
@@ -49,13 +49,13 @@ Install.cmd -Choose
 
 ## 使用
 
-1. 安装或更新 115Master 用户脚本。
+1. 安装或更新 115Kit 用户脚本。
 2. 按上方步骤安装或更新 PotPlayer handler。
 3. 打开 115 新版或旧版文件列表。
 4. 将鼠标悬浮在视频文件上，点击 **PotPlayer**。
 5. 若浏览器没有自动调起外部协议，在页面提示中再次点击 **打开 PotPlayer**。
-6. 浏览器首次调用外部协议时，选择允许打开 `115Master PotPlayer Handler`。
-7. 也可通过页面顶部的 **默认播放器** 菜单把文件点击行为设为 PotPlayer、115 原生或 115Master。
+6. 浏览器首次调用外部协议时，选择允许打开 `115Kit PotPlayer Handler`。
+7. 也可通过页面顶部的 **默认播放器** 菜单把文件点击行为设为 PotPlayer、115 原生或 115Kit。
 
 每次播放使用一条有时效的 115 原始直链和一个随机本地 URL。代理支持 PotPlayer 的 GET、HEAD、单 Range 和并发拖动请求；没有活动请求 30 分钟或运行达到 12 小时后自动退出。PotPlayer 为单实例程序时，启动进程退出不代表播放结束，因此清理以代理活动时间为准。
 
@@ -90,7 +90,7 @@ Uninstall.cmd
 - 必须重新安装最新版 handler；只更新 userscript 不会替换已复制/编译的 Windows helper。
 - 返回 115 文件列表重新点击，避免使用已过期直链。
 - 确认当前 115 登录状态有效。
-- 临时将默认播放器切回 115 原生或 115Master。
+- 临时将默认播放器切回 115 原生或 115Kit。
 
 ### handler 提示链接被拒绝或已过期
 

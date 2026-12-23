@@ -81,7 +81,7 @@ export async function load() {
   // 初始化 UDataAPI
   initUDataAPI()
 
-  console.log('[115Master] ✅ Core SDK loaded successfully')
+  console.log('[115Kit] ✅ Core SDK loaded successfully')
   isLoaded = true
 }
 
@@ -96,7 +96,7 @@ function initUDataAPI() {
   const Core = win.Core
 
   if (!Core || !$) {
-    console.error('[115Master] Core or jQuery not loaded')
+    console.error('[115Kit] Core or jQuery not loaded')
     return
   }
 

@@ -36,7 +36,7 @@ export function checkUserAgent() {
 
     // 抛出错误以阻止脚本继续执行
     throw new Error(
-      '115Master脚本启动失败: 现在不需要修改【User-Agent】请删除插件~',
+      '115Kit 脚本启动失败: 现在不需要修改【User-Agent】请删除插件~',
     )
   }
 }

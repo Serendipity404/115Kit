@@ -55,4 +55,5 @@ coverage
 
 .vscode
 
-.changeset
+# Windows 文件来源标记
+*:Zone.Identifier

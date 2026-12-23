@@ -1,14 +1,14 @@
 <div align="center">
 
-<img src=".github/assets/115master.svg" width="88" height="88" alt="">
+<img src=".github/assets/115kit.svg" width="88" height="88" alt="">
 
-# 115Master
+# 115Kit
 
 **115 网盘网页版增强脚本**
 
 在文件列表里批量改名、清理目录，用磁力链接或 BT 种子创建云下载任务，播放原画视频时自动匹配字幕。
 
-[**下载用户脚本**](https://github.com/Serendipity404/115Master/releases/latest/download/115master.user.js) · [安装指南](#快速安装) · [版本发布](https://github.com/Serendipity404/115Master/releases) · [问题反馈](https://github.com/Serendipity404/115Master/issues)
+[**下载用户脚本**](https://github.com/Serendipity404/115Kit/releases/latest/download/115kit.user.js) · [安装指南](#快速安装) · [版本发布](https://github.com/Serendipity404/115Kit/releases) · [问题反馈](https://github.com/Serendipity404/115Kit/issues)
 
 本版由 [@Serendipity404](https://github.com/Serendipity404) 维护，基于 [@cbingb666 的 115Master](https://github.com/cbingb666/115master) 开发。
 
@@ -18,8 +18,10 @@
 
 1. 使用 **Chrome 130+** 或 **115 浏览器 35+**，安装 [Tampermonkey 5.3.3+](https://www.tampermonkey.net/)、[Violentmonkey](https://violentmonkey.github.io/) 或 [ScriptCat](https://scriptcat.org/)，任选其一。
 2. 在浏览器的扩展程序详情中开启「允许用户脚本」。如果没有这个选项，按[脚本管理器的说明](https://www.tampermonkey.net/faq.php#Q209)开启开发者模式。
-3. 点击[下载 115master.user.js](https://github.com/Serendipity404/115Master/releases/latest/download/115master.user.js)，在脚本管理器中确认安装。如果浏览器只下载了文件，请在脚本管理器中导入该文件。
-4. 登录 [115 网盘](https://115.com/)，刷新文件列表。看到 **云下载** 和 **默认：115Master** 后，就可以开始使用了。
+3. 点击[下载 115kit.user.js](https://github.com/Serendipity404/115Kit/releases/latest/download/115kit.user.js)，在脚本管理器中确认安装。
+4. 登录 [115 网盘](https://115.com/)，刷新文件列表。看到 **云下载** 和 **默认：115Kit** 后，就可以开始使用了。
+
+> 115Kit 与 115Master 是两个独立脚本。如果已安装 115Master，请先停用旧脚本，避免同一页面出现两套按钮。脚本管理器中的旧设置不会自动迁移。
 
 ## 文件整理
 
@@ -46,16 +48,16 @@
 
 ## 视频播放
 
-点击文件列表顶部的 **默认：115Master**，可在 **115Master** 和 **115 原生** 之间切换。Windows 用户还可以将 **PotPlayer** 设为默认播放器。
+点击文件列表顶部的 **默认：115Kit**，可在 **115Kit** 和 **115 原生** 之间切换。Windows 用户还可以将 **PotPlayer** 设为默认播放器。
 
 - 选择 **Ultra** 播放原始文件，或切换到 115 提供的转码清晰度。可通过进度条缩略图定位画面，也可从上次的进度继续播放。
 - **字幕** 列表优先显示 115 内置字幕，也提供已上传的字幕和在线匹配结果。播放器会记住每个视频的字幕选择。
 - **播放控制** 支持播放列表、长按倍速、画中画、自定义快捷键、色彩调整和画面旋转。
-- **macOS** 用户安装 [IINA](https://iina.io/) 后，可点击 115Master 播放页右上角的 **IINA 播放** 按钮。
+- **macOS** 用户安装 [IINA](https://iina.io/) 后，可点击 115Kit 播放页右上角的 **IINA 播放** 按钮。
 
 ### 在 Windows 上使用 PotPlayer
 
-1. 安装 PotPlayer，再下载并解压 [master 分支源码](https://github.com/Serendipity404/115Master/archive/refs/heads/master.zip)。如果[发布页](https://github.com/Serendipity404/115Master/releases/latest)提供了 `115master-potplayer-handler.zip`，也可以只下载并解压该附件。
+1. 安装 PotPlayer，再下载并解压 [115kit-potplayer-handler.zip](https://github.com/Serendipity404/115Kit/releases/latest/download/115kit-potplayer-handler.zip)。
 2. 打开 `scripts/potplayer-handler`，双击 `Install.cmd`，按提示确认 PotPlayer 路径。安装只对当前用户生效，无需管理员权限。
 3. 将鼠标移到视频文件上，点击 **PotPlayer**，首次使用时允许浏览器打开外部应用。更新脚本后，请重新运行新版 `Install.cmd`。
 
@@ -63,14 +65,14 @@
 
 ## 开发与反馈
 
-其他应用可以用下方地址打开 115Master 播放器。将 `PICK_CODE` 替换为当前登录账号有权访问的视频文件提取码。
+其他应用可以用下方地址打开 115Kit 播放器。将 `PICK_CODE` 替换为当前登录账号有权访问的视频文件提取码。
 
 ```text
 https://115.com/web/lixian/master/video/?pick_code=PICK_CODE
 ```
 
-- [本地构建与贡献指南](CONTRIBUTING.md) · 构建产物为 `apps/monkey/dist/115master.user.js`。
-- [提交问题或功能建议](https://github.com/Serendipity404/115Master/issues/new/choose) · 报告故障时请附上浏览器、脚本管理器和脚本版本，以及复现步骤。请隐去 Cookie、文件直链和个人信息。
+- [本地构建与贡献指南](CONTRIBUTING.md) · 构建产物为 `apps/monkey/dist/115kit.user.js`。
+- [提交问题或功能建议](https://github.com/Serendipity404/115Kit/issues/new/choose) · 报告故障时请附上浏览器、脚本管理器和脚本版本，以及复现步骤。请隐去 Cookie、文件直链和个人信息。
 
 ## 作者与致谢
 
@@ -85,4 +87,4 @@ https://115.com/web/lixian/master/video/?pick_code=PICK_CODE
 
 本版新增代码采用 [ISC 许可证](LICENSE)。沿用的上游代码保留 [MIT 许可证及原版权声明](LICENSES/MIT.txt)。随脚本分发的组件遵循各自的许可证，详见[第三方声明](LICENSES/third-party/NOTICE.txt)。
 
-115Master 是第三方用户脚本。在线字幕匹配可能向字幕服务发送文件名或搜索关键词。请遵守适用法律和相关服务条款，仅处理有权访问的内容。
+115Kit 是第三方用户脚本。在线字幕匹配可能向字幕服务发送文件名或搜索关键词。请遵守适用法律和相关服务条款，仅处理有权访问的内容。

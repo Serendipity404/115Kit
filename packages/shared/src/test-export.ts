@@ -6,7 +6,7 @@
 /**
  * 测试用的常量值
  */
-export const TEST_VALUE = 'Hello from @115master/shared!' as const
+export const TEST_VALUE = 'Hello from @115kit/shared!' as const
 
 /**
  * 问候语模板函数
@@ -14,5 +14,5 @@ export const TEST_VALUE = 'Hello from @115master/shared!' as const
  * @returns 问候语
  */
 export function GREETING(name: string): string {
-  return `Hello, ${name}! Welcome to 115Master.`
+  return `Hello, ${name}! Welcome to 115Kit.`
 }

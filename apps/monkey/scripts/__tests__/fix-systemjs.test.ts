@@ -7,7 +7,7 @@ import {
 
 /** 样例 userscript 源码（头部注释 + bundle） */
 const SAMPLE = `// ==UserScript==
-// @name 115Master
+// @name 115Kit
 // @version 1.0.0
 // @include https://115.com/*
 // ==/UserScript==
@@ -23,13 +23,14 @@ describe('fix-systemjs', () => {
     const wrapped = wrapSystemJS(SAMPLE)
 
     // 保留头部注释
-    expect(wrapped).toContain('// @name 115Master')
+    expect(wrapped).toContain('// @name 115Kit')
     expect(wrapped).toContain('// ==/UserScript==')
 
     // 加固代码：固定 baseURL，不遮蔽/不删除全局 System
     expect(wrapped).toContain(FIX_PRELUDE.trim())
     expect(wrapped).toContain(FIX_MARKER)
     expect(wrapped).toContain('typeof System !== \'undefined\'')
+    expect(wrapped).toContain('System = new System.constructor()')
     expect(wrapped).toContain('__sys.config({ baseURL:')
 
     // bundle 代码完整保留且在加固代码之后

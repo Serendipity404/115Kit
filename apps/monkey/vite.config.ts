@@ -5,7 +5,7 @@ import tailwindcss from '@tailwindcss/vite'
 import vue from '@vitejs/plugin-vue'
 import { visualizer } from 'rollup-plugin-visualizer'
 import { defineConfig } from 'vite'
-import monkey, { cdn, util } from 'vite-plugin-monkey'
+import monkey, { cdn } from 'vite-plugin-monkey'
 import svgLoader from 'vite-svg-loader'
 import PKG from './package.json'
 
@@ -22,8 +22,8 @@ const _cdn = cdn.jsdelivrFastly
 const repository = env.GITHUB_REPOSITORY
 const homepage = repository && /^[\w.-]+\/[\w.-]+$/.test(repository)
   ? `https://github.com/${repository}`
-  : undefined
-const releaseDownloads = homepage && `${homepage}/releases/latest/download`
+  : 'https://github.com/Serendipity404/115Kit'
+const releaseDownloads = `${homepage}/releases/latest/download`
 
 // https://vitejs.dev/config/
 export default defineConfig({
@@ -33,7 +33,9 @@ export default defineConfig({
     },
   },
   build: {
-    minify: true,
+    // Greasy Fork 的安装包需要保留可读的 JavaScript 源码。
+    minify: false,
+    cssMinify: true,
   },
   optimizeDeps: {
     exclude: ['@libmedia/avplayer'],
@@ -66,13 +68,18 @@ export default defineConfig({
     }),
     monkey({
       entry: 'src/main.ts',
+      // SystemJS 的初始化放到脚本正文，避免通过 data: URL 加载代码。
+      format: {
+        generate: ({ userscript }) => userscript.replace(/^\/\/ @require\s+data:application\/javascript,.*\n/gm, ''),
+      },
       userscript: {
-        'name': '115Master',
+        'name': '115Kit',
         'icon': isProd ? icons.prod : icons.dev,
-        'namespace': '115Master',
+        'namespace': 'https://github.com/Serendipity404/115Kit',
+        'author': 'Serendipity404',
         'homepage': homepage,
         'description': PKG.description,
-        'supportURL': homepage && `${homepage}/issues`,
+        'supportURL': `${homepage}/issues`,
         'license': PKG.license,
         'run-at': 'document-start',
         'include': [
@@ -114,35 +121,25 @@ export default defineConfig({
         'resource': {
           icon: 'https://115.com/favicon.ico',
         },
-        'downloadURL': releaseDownloads && `${releaseDownloads}/115master.user.js`,
-        'updateURL': releaseDownloads && `${releaseDownloads}/115master.meta.js`,
+        'downloadURL': `${releaseDownloads}/115kit.user.js`,
+        'updateURL': `${releaseDownloads}/115kit.meta.js`,
       },
       build: {
-        fileName: '115master.user.js',
-        metaFileName: '115master.meta.js',
+        fileName: '115kit.user.js',
+        metaFileName: '115kit.meta.js',
         externalGlobals: {
           'vue': _cdn('Vue', 'dist/vue.global.prod.js'),
           'localforage': _cdn('localforage', 'dist/localforage.min.js'),
           'lodash': _cdn('_', 'lodash.min.js'),
-          'big-integer': _cdn('bigInt', 'BigInteger.min.js').concat(
-            util.dataUrl(';window.bigInt=bigInt;'),
-          ),
+          'big-integer': _cdn('bigInt', 'BigInteger.min.js'),
           'blueimp-md5': _cdn('md5', 'js/md5.min.js'),
-          'dayjs': _cdn('dayjs', 'dayjs.min.js').concat(
-            util.dataUrl(';window.dayjs=dayjs;'),
-          ),
+          'dayjs': _cdn('dayjs', 'dayjs.min.js'),
+          'jschardet': _cdn('jschardet', 'dist/jschardet.min.js'),
+          '@cbingbing/demuxer': _cdn('Demuxer', 'dist/demuxer.all.umd.js'),
           'hls.js': _cdn('Hls', 'dist/hls.min.js'),
           'm3u8-parser': _cdn('m3u8Parser', 'dist/m3u8-parser.min.js'),
-          'photoswipe': _cdn(
-            'photoswipe',
-            'dist/umd/photoswipe.umd.min.js',
-          ).concat(util.dataUrl(';window.photoswipe=PhotoSwipe;')),
-          'photoswipe/lightbox': _cdn(
-            'PhotoSwipeLightbox',
-            'dist/umd/photoswipe-lightbox.umd.min.js',
-          ).concat(
-            util.dataUrl(';window.PhotoSwipeLightbox=PhotoSwipeLightbox;'),
-          ),
+          'photoswipe': _cdn('PhotoSwipe', 'dist/umd/photoswipe.umd.min.js'),
+          'photoswipe/lightbox': _cdn('PhotoSwipeLightbox', 'dist/umd/photoswipe-lightbox.umd.min.js'),
         },
       },
     }),

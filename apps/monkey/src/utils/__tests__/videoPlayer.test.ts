@@ -161,7 +161,7 @@ describe('videoPlayer', () => {
     }, 'Browser-UA')).toThrow('认证 Cookie 无效')
   })
 
-  it('分发到 115Master 播放器', async () => {
+  it('分发到 115Kit 播放器', async () => {
     const dependencies = createDependencies()
     await dispatchVideo({
       pickCode: 'master-pick-code',

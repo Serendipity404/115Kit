@@ -152,7 +152,7 @@ export class TopHeaderMod extends BaseMod {
     const trigger = document.createElement('button')
     trigger.type = 'button'
     trigger.className = 'master-selected-menu__trigger'
-    trigger.title = '115Master 工具'
+    trigger.title = '115Kit 工具'
     trigger.setAttribute('aria-haspopup', 'menu')
     trigger.setAttribute('aria-expanded', 'false')
     trigger.innerHTML = `
@@ -309,14 +309,14 @@ export class TopHeaderMod extends BaseMod {
     }
   }
 
-  /** 添加 Master 离线任务按钮 */
+  /** 添加 115Kit 离线任务按钮 */
   private addMasterOfflineTaskButton() {
     const button = this.createMasterOfflineTaskButton()
     this.topHeaderNode?.prepend(button)
     this.masterButtons.push(button)
   }
 
-  /** 创建 Master 离线任务按钮 */
+  /** 创建 115Kit 离线任务按钮 */
   private createMasterOfflineTaskButton() {
     const button = document.createElement('a')
     button.classList.add('button', 'master-offline-task-btn')

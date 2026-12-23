@@ -5,7 +5,6 @@ import type { AVCodecParameters, AVRational } from '@libmedia/avutil'
 import type { Data } from '@libmedia/common'
 import type { PlayerCoreMethods } from './types'
 import type { PlayerContext } from '@/components/XPlayer/hooks/usePlayerProvide'
-import { Events as AVPlayerEvents } from '@libmedia/avplayer'
 import { AVCodecID } from '@libmedia/avutil'
 import { useDebounceFn, useElementSize, useIntervalFn } from '@vueuse/core'
 import { get } from 'lodash'
@@ -44,8 +43,8 @@ export interface Stream {
   timeBase: AVRational
 }
 
-/** 资源 CDN 地址 */
-const CDN_URL_WASM = `${CDN_BASE_URL}/gh/zhaohappy/libmedia@latest/dist`
+/** 与 @libmedia/avplayer 1.2.2 对应的解码器版本 */
+const CDN_URL_WASM = `${CDN_BASE_URL}/gh/zhaohappy/libmedia@3b900f941c7480fda176a1f31d9dae50e4c0d1e5/dist`
 
 /** 默认配置 */
 export const DEFAULT_OPTIONS: Partial<AVPlayerOptions> = {
@@ -122,7 +121,7 @@ export const PICK_STATS_KEYS: (keyof Stats)[] = [
 ]
 
 /** 添加构造函数类型定义 */
-type AVPlayerConstructor = new (options: AVPlayerOptions) => AVPlayer
+type AVPlayerConstructor = typeof AVPlayer
 
 /** 获取 wasm 地址 */
 function getWasmUrl(...args: GetWasmArgs) {
@@ -343,9 +342,11 @@ export function useAvPlayerCore(ctx: PlayerContext) {
       try {
         const AVPlayer = await loadESM<AVPlayerConstructor>({
           pkgName: '@libmedia/avplayer',
+          version: '1.2.2',
           path: 'dist/esm/avplayer.js',
           varName: 'AVPlayer',
         })
+        const AVPlayerEvents = AVPlayer.Events
         const player = new AVPlayer({
           ...DEFAULT_OPTIONS,
           ...ctx.rootProps.avPlayerConfig,

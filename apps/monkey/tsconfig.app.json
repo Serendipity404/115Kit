@@ -1,5 +1,5 @@
 {
-  "extends": "@115master/tsconfig/vue-app.json",
+  "extends": "@115kit/tsconfig/vue-app.json",
   "compilerOptions": {
     "composite": false,
     "tsBuildInfoFile": "./node_modules/.tmp/tsconfig.app.tsbuildinfo",

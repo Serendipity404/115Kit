@@ -1,5 +1,5 @@
 {
-  "name": "@115master/tsconfig",
+  "name": "@115kit/tsconfig",
   "type": "module",
   "version": "0.0.0",
   "private": true,
@@ -19,6 +19,6 @@
     "lint:fix": "eslint --fix"
   },
   "devDependencies": {
-    "@115master/eslint-config": "workspace:*"
+    "@115kit/eslint-config": "workspace:*"
   }
 }

@@ -132,7 +132,7 @@ try {
   $protocolKey = 'HKCU:\Software\Classes\master115-potplayer'
   $commandKey = Join-Path $protocolKey 'shell\open\command'
   New-Item -Path $commandKey -Force | Out-Null
-  Set-Item -Path $protocolKey -Value 'URL:115Master PotPlayer Protocol'
+  Set-Item -Path $protocolKey -Value 'URL:115Kit PotPlayer Protocol'
   New-ItemProperty -Path $protocolKey -Name 'URL Protocol' -Value '' -PropertyType String -Force | Out-Null
   Set-Item -Path $commandKey -Value ('"{0}" "%1"' -f $installedProxy)
 
@@ -152,7 +152,7 @@ try {
   }
 
   Write-Host ''
-  Write-Host '115Master PotPlayer handler installed successfully.' -ForegroundColor Green
+  Write-Host '115Kit PotPlayer handler installed successfully.' -ForegroundColor Green
   Write-Host "PotPlayer: $PotPlayerPath"
   Write-Host 'Protocol: master115-potplayer://'
   Write-Host 'Authenticated 115 playback uses a temporary 127.0.0.1 Range proxy.'

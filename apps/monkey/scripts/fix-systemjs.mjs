@@ -1,16 +1,17 @@
 /**
- * 115Master SystemJS 加固脚本
+ * 115Kit SystemJS 加固脚本
  * @description vite-plugin-monkey 的 SystemJS 输出引用全局 `System`，在 115 新页（Next.js）
  * 上运行时 SystemJS 的 baseURL 可能被页面运行时污染（指向 _next/static/chunks/app/），
  * 导致相对模块名解析失败（SystemJS Error#3）。
  *
- * 本脚本在构建后处理 dist/115master.user.js：
+ * 本脚本在构建后处理 dist/115kit.user.js：
  * 在 bundle 之前插入一段代码，用裸标识符 `System`（与 bundle 一致的作用域解析方式）
  * 固定 SystemJS baseURL，保证注册与导入使用同一基准，避免相对模块解析漂移。
  *
  * 注意：不能对 bundle 做闭包遮蔽/删除全局 —— Violentmonkey 的注入上下文中
  * `System` 可能不在 globalThis 上，遮蔽会导致脚本整体失效。
  */
+import { Buffer } from 'node:buffer'
 import { readdirSync, readFileSync, writeFileSync } from 'node:fs'
 import { dirname, resolve } from 'node:path'
 import process from 'node:process'
@@ -19,16 +20,17 @@ import { fileURLToPath } from 'node:url'
 /** dist 目录 */
 const DIST_DIR = resolve(dirname(fileURLToPath(import.meta.url)), '../dist')
 /** userscript 输出文件 */
-const FILE = resolve(DIST_DIR, '115master.user.js')
+const FILE = resolve(DIST_DIR, '115kit.user.js')
 const LICENSE_FILES = ['../../../LICENSE', '../../../LICENSES/MIT.txt']
 const THIRD_PARTY_DIR = new URL('../../../LICENSES/third-party/', import.meta.url)
 
 /** 加固标记（用于幂等判断） */
-export const FIX_MARKER = '115Master SystemJS 加固'
+export const FIX_MARKER = '115Kit SystemJS 加固'
 
 /** 前置加固代码 */
 export const FIX_PRELUDE = `;(function () {
   // ${FIX_MARKER}：固定 SystemJS baseURL，避免被页面运行时污染导致相对模块解析失败
+  if (typeof System !== 'undefined') System = new System.constructor();
   var __sys = typeof System !== 'undefined' ? System : void 0;
   try {
     if (__sys && typeof __sys.config === 'function') {
@@ -88,6 +90,9 @@ function main() {
   }).join('\n//\n')
   const licenseBlock = `\n${licenses}\n`
   const withLicenses = wrapped.includes(licenseBlock) ? wrapped : wrapped + licenseBlock
+  if (Buffer.byteLength(withLicenses) > 2000000) {
+    throw new Error('115kit.user.js 超出 Greasy Fork 的 2 MB 上限')
+  }
   if (withLicenses !== code) {
     writeFileSync(FILE, withLicenses)
     console.log(`[fix-systemjs] 已处理 ${FILE}`)

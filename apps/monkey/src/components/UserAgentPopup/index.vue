@@ -3,7 +3,7 @@
     <div v-if="visible" class="user-agent-popup-overlay" @click="close">
       <div class="user-agent-popup" @click.stop>
         <div class="user-agent-popup-header">
-          <h3>115Master 提示</h3>
+          <h3>115Kit 提示</h3>
           <button class="close-button" @click="close">
             ×
           </button>

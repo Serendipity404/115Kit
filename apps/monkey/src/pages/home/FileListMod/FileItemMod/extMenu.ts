@@ -85,8 +85,8 @@ export class FileItemModExtMenu extends FileItemModBase {
         : []),
       {
         class: 'master-player',
-        title: '使用【Master播放器】',
-        text: '▶️ Master 播放',
+        title: '使用 115Kit 播放器',
+        text: '▶️ 115Kit 播放',
         visible: this.itemInfo.attributes.iv === IvType.Yes,
         click: () => {
           goToPlayer(

@@ -2,9 +2,9 @@ import type { StorageItemFeature, StorageItemInfo } from '@/types/storage'
 import { goToPlayer } from '@/utils/route'
 
 /**
- * Master 播放按钮
- * @description 在新版文件列表的悬停操作栏中追加「Master播放」按钮，
- * 点击后打开 115Master 播放器（不劫持原生单击/双击行为）
+ * 115Kit 播放按钮
+ * @description 在新版文件列表的悬停操作栏中追加「115Kit 播放」按钮，
+ * 点击后打开 115Kit 播放器（不劫持原生单击/双击行为）
  */
 export class MasterPlayFeature implements StorageItemFeature {
   /** 已绑定按钮的项 */
@@ -25,16 +25,16 @@ export class MasterPlayFeature implements StorageItemFeature {
     const wrapper = document.createElement('div')
     wrapper.className = 'relative flex items-center'
     wrapper.dataset.menuAction = 'master_play'
-    wrapper.dataset.menuLabel = 'Master播放'
+    wrapper.dataset.menuLabel = '115Kit 播放'
 
     const button = document.createElement('button')
     button.type = 'button'
     button.className
       = 'group/operation-button flex items-center [&>*+*]:ml-[3px] px-3 py-px text-xs hover:bg-[#F7F9FA] text-theme transition-colors cursor-pointer'
-    button.title = '使用 115Master 播放器播放'
+    button.title = '使用 115Kit 播放器播放'
     button.style.borderRadius = '4px 0 0 4px'
     button.innerHTML
-      = '<span style="font-size:12px;font-weight:500;">Master播放</span>'
+      = '<span style="font-size:12px;font-weight:500;">115Kit 播放</span>'
     button.addEventListener('click', (event) => {
       event.preventDefault()
       event.stopPropagation()
