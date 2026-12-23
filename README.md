@@ -8,7 +8,7 @@
 
 在文件列表里批量改名、清理目录，用磁力链接或 BT 种子创建云下载任务，播放原画视频时自动匹配字幕。
 
-[**下载用户脚本**](https://github.com/Serendipity404/115Kit/releases/latest/download/115kit.user.js) · [安装指南](#快速安装) · [版本发布](https://github.com/Serendipity404/115Kit/releases) · [问题反馈](https://github.com/Serendipity404/115Kit/issues)
+[**从 Greasy Fork 安装**](https://greasyfork.org/zh-CN/scripts/612470-115kit) · [下载用户脚本](https://github.com/Serendipity404/115Kit/releases/latest/download/115kit.user.js) · [安装指南](#快速安装) · [版本发布](https://github.com/Serendipity404/115Kit/releases) · [问题反馈](https://github.com/Serendipity404/115Kit/issues)
 
 本版由 [@Serendipity404](https://github.com/Serendipity404) 维护，基于 [@cbingb666 的 115Master](https://github.com/cbingb666/115master) 开发。
 
@@ -18,7 +18,7 @@
 
 1. 使用 **Chrome 130+** 或 **115 浏览器 35+**，安装 [Tampermonkey 5.3.3+](https://www.tampermonkey.net/)、[Violentmonkey](https://violentmonkey.github.io/) 或 [ScriptCat](https://scriptcat.org/)，任选其一。
 2. 在浏览器的扩展程序详情中开启「允许用户脚本」。如果没有这个选项，按[脚本管理器的说明](https://www.tampermonkey.net/faq.php#Q209)开启开发者模式。
-3. 点击[下载 115kit.user.js](https://github.com/Serendipity404/115Kit/releases/latest/download/115kit.user.js)，在脚本管理器中确认安装。
+3. 从 [Greasy Fork](https://greasyfork.org/zh-CN/scripts/612470-115kit) 或[下载 115kit.user.js](https://github.com/Serendipity404/115Kit/releases/latest/download/115kit.user.js)，在脚本管理器中确认安装。安装后通过 Greasy Fork 检查更新。
 4. 登录 [115 网盘](https://115.com/)，刷新文件列表。看到 **云下载** 和 **默认：115Kit** 后，就可以开始使用了。
 
 > 115Kit 与 115Master 是两个独立脚本。如果已安装 115Master，请先停用旧脚本，避免同一页面出现两套按钮。脚本管理器中的旧设置不会自动迁移。

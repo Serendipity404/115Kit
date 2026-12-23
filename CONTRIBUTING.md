@@ -62,9 +62,9 @@ pnpm analyze          # 构建分析
 
 在 `master` 分支的 Actions 页面手动运行 [Release](.github/workflows/release.yml)。工作流会应用待发布的 Changesets，提交版本变更，推送标签并发布用户脚本、更新文件和 PotPlayer 安装包。
 
-Greasy Fork 通过 GitHub 的 `release` 事件同步[最新发布的 115kit.user.js](https://github.com/Serendipity404/115Kit/releases/latest/download/115kit.user.js)。发布时需要递增 `@version`，并保持附件文件名不变。普通推送不会触发脚本更新。
+Greasy Fork 通过 GitHub 的 `release` 事件同步[最新发布的 115kit.user.js](https://github.com/Serendipity404/115Kit/releases/latest/download/115kit.user.js)。发布时需要递增 `@version`，并保持附件文件名不变。普通推送不会触发脚本更新。构建产物中的 `@downloadURL` 和 `@updateURL` 指向 Greasy Fork，安装后由 Greasy Fork 检查更新。
 
-本地运行 `pnpm build` 可生成手动安装的脚本。若需要为本地构建指定自动更新来源，在运行构建前将 `GITHUB_REPOSITORY` 设为 `所有者/仓库名`。
+本地运行 `pnpm build` 可生成手动安装的脚本。
 
 ## 提交 Pull Request
 

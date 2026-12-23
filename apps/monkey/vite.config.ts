@@ -23,7 +23,8 @@ const repository = env.GITHUB_REPOSITORY
 const homepage = repository && /^[\w.-]+\/[\w.-]+$/.test(repository)
   ? `https://github.com/${repository}`
   : 'https://github.com/Serendipity404/115Kit'
-const releaseDownloads = `${homepage}/releases/latest/download`
+/** 安装后统一通过 Greasy Fork 检查更新。 */
+const greasyForkDownloads = 'https://update.greasyfork.org/scripts/612470/115Kit'
 
 // https://vitejs.dev/config/
 export default defineConfig({
@@ -121,8 +122,8 @@ export default defineConfig({
         'resource': {
           icon: 'https://115.com/favicon.ico',
         },
-        'downloadURL': `${releaseDownloads}/115kit.user.js`,
-        'updateURL': `${releaseDownloads}/115kit.meta.js`,
+        'downloadURL': `${greasyForkDownloads}.user.js`,
+        'updateURL': `${greasyForkDownloads}.meta.js`,
       },
       build: {
         fileName: '115kit.user.js',
