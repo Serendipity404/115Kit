@@ -112,7 +112,7 @@ jobs:
           } >> "$GITHUB_OUTPUT"
 
       - name: Package PotPlayer Handler
-        run: zip -r 115master-potplayer-handler.zip LICENSE scripts/potplayer-handler
+        run: zip -r 115kit-potplayer-handler.zip LICENSE scripts/potplayer-handler
 
       - name: Create GitHub Release
         uses: softprops/action-gh-release@v2
@@ -121,6 +121,6 @@ jobs:
           name: v${{ steps.version.outputs.version }}
           body: ${{ steps.notes.outputs.body }}
           files: |
-            apps/monkey/dist/115master.user.js
-            apps/monkey/dist/115master.meta.js
-            115master-potplayer-handler.zip
+            apps/monkey/dist/115kit.user.js
+            apps/monkey/dist/115kit.meta.js
+            115kit-potplayer-handler.zip
